@@ -73,20 +73,11 @@ int main()
 
     pizzaNeed = calcPizzasNeeded(sliceNeed);
 
-
     averageQuote = calcAverageQuote(quotes);
-
-    printQuotes(shopNames, quotes);
 
     cheapest = findCheapest(quotes);
 
     subtotal = calcSubtotal(pizzaNeed, quotes[cheapest]);
-
-    gst = calcGst(subtotal);
-
-    total = subtotal + gst;
-
-    perGuest = calcCostPerGuest(total, guests);
 
     cout << "Party name: " << name << endl;
     cout << "Number of guests: " << guests << endl;
@@ -230,7 +221,8 @@ void printQuotes(string shopNames[], double quotes[])
 }
 
 //PURPOSE - apply the coupon discount
-//INPUTS - &subtotal -
+//INPUTS - &subtotal - cost before tax
+//       - couponPercent - how much percent the coupon takes of
 //OUTPUTS - TAKES the coupon percentage off the subtotal, in place.
 void applyCoupon(double &subtotal, double couponPercent)
 {
@@ -251,7 +243,7 @@ bool isWithinBudget(double total, double budget)
     {
         return false;
     }
-    if (total<budget)
+    if (total<=budget)
     {
         return true;
     }
